@@ -4,6 +4,10 @@ The notes of each release are made from its section in this file (see [RELEASING
 
 ## Unreleased
 
+## 0.2.1-alpha.1 - 2026-12-26
+
+- Internal refactoring of the search scoring, the native window checks and the test helpers. No intended change in behaviour.
+
 ## 0.2.0 - 2026-11-13
 
 - The plugin shows its text in English or Japanese: its description and options in the settings, the subtitles, the context menu and its messages. It follows the language picked in the PowerToys settings, or the Windows display language when that is the Windows default. Other languages show English.

@@ -4,7 +4,7 @@
   "IsGlobal": true,
   "Name": "powertoy-walker",
   "Author": "hjosugi",
-  "Version": "0.2.0",
+  "Version": "0.2.1-alpha.1",
   "Language": "csharp",
   "Website": "https://github.com/hjosugi/powertoy-walker",
   "ExecuteFileName": "Community.PowerToys.Run.Plugin.Walker.dll",

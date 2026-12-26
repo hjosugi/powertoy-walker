@@ -82,8 +82,13 @@ jobs:
         run: ./scripts/Get-ReleaseNotes.ps1 -Version $env:VERSION -Checksums release/SHA256SUMS.txt -OutFile "$env:RUNNER_TEMP/notes.md"
       - name: Create the release
         run: |
+          # A suffixed tag is a pre-release and must not become "latest".
+          case "$GITHUB_REF_NAME" in
+            *-*) flags=(--prerelease --latest=false) ;;
+            *) flags=(--latest) ;;
+          esac
           gh release create "$GITHUB_REF_NAME" release/* \
-            --verify-tag --latest --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"
+            --verify-tag "${flags[@]}" --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"
 
   verify:
     name: Verify the download
@@ -102,6 +107,8 @@ jobs:
       - name: Download the latest release as the installer does
         run: |
           base="https://github.com/$GITHUB_REPOSITORY/releases/latest/download"
+          # A pre-release is never "latest", so it is downloaded by its tag.
+          case "$GITHUB_REF_NAME" in *-*) base="https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME" ;; esac
           mkdir "$RUNNER_TEMP/download" && cd "$RUNNER_TEMP/download"
           for attempt in 1 2 3 4 5 6; do
             if curl -fsSL -o SHA256SUMS.txt "$base/SHA256SUMS.txt" &&
